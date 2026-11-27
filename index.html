@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى جنتي وأمي الغالية ❤️</title>
+    <!-- استيراد خطوط عربية أنيقة من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF8F5',
+                        warmBeige: '#F6ECE6',
+                        roseGold: '#D49A89',
+                        deepBurgundy: '#6B2D3E',
+                        royalGold: '#C59B27',
+                        softEmerald: '#2E5A4C',
+                        darkText: '#3A2328'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة للحركات والجماليات */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FDF8F5;
+            color: #3A2328;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* تأثير القلب النابض */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        /* تأثير الطفو */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s infinite ease-in-out;
+        }
+
+        /* تأثير اللمعان الذهبي */
+        .gold-shimmer {
+            background: linear-gradient(45deg, #C59B27, #F3E5AB, #C59B27);
+            background-size: 200% 200%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* بطاقات القابلة للقلب (Flip Cards) */
+        .flip-card {
+            perspective: 1000px;
+            height: 230px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(107, 45, 62, 0.1);
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* تأثير الظرف والختم الشمعي */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #9E2A2B, #540B0E);
+            box-shadow: 0 4px 15px rgba(84, 11, 14, 0.4), inset 0 0 8px rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.08) rotate(5deg);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D49A89;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B2D3E;
+        }
+
+        /* تأثير الورق الفاخر للرسالة */
+        .parchment-bg {
+            background-color: #FFFDF9;
+            background-image: radial-gradient(#E8D5C4 0.75px, transparent 0.75px), radial-gradient(#E8D5C4 0.75px, #FFFDF9 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-deepBurgundy selection:text-white">
+
+    <!-- كانفاس الاحتفالات والقلوب المتطايرة فوق كل العناصر -->
+    <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- زر التحكم بالموسيقى الهادئة العائم -->
+    <button id="musicToggleBtn" onclick="toggleMusic()" class="fixed bottom-5 left-5 z-40 bg-deepBurgundy text-white p-3.5 rounded-full shadow-xl border-2 border-royalGold flex items-center gap-2 hover:bg-opacity-90 transition-all duration-300 group" title="تشغيل/إيقاف المعزوفة الهادئة">
+        <i id="musicIcon" class="fas fa-music text-royalGold group-hover:scale-110 transition-transform"></i>
+        <span id="musicText" class="text-xs font-semibold hidden sm:inline">تشغيل لحن هادئ</span>
+    </button>
+
+    <!-- القسم الأول: شاشة الترحيب والقلب الذهبي المتوهج (Hero Section) -->
+    <header id="heroSection" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden bg-gradient-to-b from-[#2A1017] via-[#4A1C28] to-[#FDF8F5]">
+        <!-- خلفية الكانفاس المتحركة للقلب والجزيئات الذهبية -->
+        <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        
+        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center mt-8">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-royalGold/40 text-royalGold text-sm font-semibold mb-6 animate-fade-in">
+                ✨ إهداء خاص من القلب ✨
+            </div>
+            
+            <h1 class="font-amiri text-5xl sm:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                إلى جنتي.. <span class="text-transparent bg-clip-text gold-shimmer">أمي الغالية</span>
+            </h1>
+            
+            <p class="text-warmBeige/90 text-lg sm:text-xl max-w-xl mx-auto mb-10 leading-relaxed font-light">
+                لأن الكلمات تعجز عن وصف فضلكِ، صنعتُ لكِ هذه المساحة الصغيرة لتكون تذكاراً دائماً بحبي وامتناني الذي لا ينتهي.
+            </p>
+            
+            <button onclick="openGift()" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full gold-shimmer text-darkText font-bold text-lg sm:text-xl shadow-[0_0_30px_rgba(197,155,39,0.5)] hover:shadow-[0_0_45px_rgba(197,155,39,0.8)] transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                <span>افتحي هديتكِ يا أمي</span>
+                <i class="fas fa-gift text-deepBurgundy text-2xl animate-bounce"></i>
+            </button>
+        </div>
+
+        <!-- سهم النزول -->
+        <div class="absolute bottom-8 z-10 animate-bounce text-deepBurgundy/70">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للهدية (يظهر بسلاسة) -->
+    <main id="mainContent" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- القسم الثاني: رسالة من القلب (مع الختم الشمعي وتأثير الكتابة) -->
+        <section id="letterSection" class="scroll-mt-12">
+            <div class="text-center mb-10">
+                <span class="text-royalGold font-semibold text-sm tracking-wider uppercase">كلمات نابعة من الروح</span>
+                <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-deepBurgundy mt-1">رسالة من القلب</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-royalGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- مغلف الرسالة التفاعلي -->
+            <div id="envelopeContainer" class="max-w-2xl mx-auto bg-warmBeige rounded-3xl p-8 sm:p-12 shadow-xl border-2 border-roseGold/30 text-center relative overflow-hidden transition-all duration-700">
+                <div class="absolute top-0 left-0 w-full h-2 gold-shimmer"></div>
+                <i class="fas fa-envelope-open-text text-5xl text-deepBurgundy/20 mb-4"></i>
+                <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-deepBurgundy mb-3">رسالة مختومة بالحب لكِ وحدكِ</h3>
+                <p class="text-darkText/70 mb-8">اضغطي على الختم الشمعي لفضّ الرسالة وقراءة ما في قلبي</p>
+                
+                <button onclick="breakWaxSeal()" class="wax-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-royalGold border-4 border-royalGold/50 cursor-pointer focus:outline-none">
+                    <i class="fas fa-heart text-2xl mb-1 animate-heartbeat"></i>
+                    <span class="text-xs font-bold">افتحي</span>
+                </button>
+            </div>
+
+            <!-- نص الرسالة بعد الفتح -->
+            <div id="openedLetter" class="hidden max-w-3xl mx-auto parchment-bg rounded-3xl p-8 sm:p-12 shadow-2xl border border-royalGold/40 relative">
+                <div class="flex justify-between items-center border-b border-roseGold/30 pb-4 mb-6">
+                    <span class="font-amiri text-xl text-deepBurgundy font-bold">بسم الله الرحمن الرحيم</span>
+                    <span class="text-sm text-darkText/60"><i class="fas fa-feather-alt text-royalGold ml-1"></i> من ابنكِ المحب</span>
+                </div>
+                
+                <div id="typewriterText" class="font-amiri text-xl sm:text-2xl leading-loose text-darkText space-y-4 min-h-[220px]">
+                    <!-- يتم حقن النص هنا بتأثير الآلة الكاتبة -->
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-roseGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="font-amiri text-2xl font-bold text-deepBurgundy">أدامكِ الله تاجاً فوق رؤوسنا ❤️</p>
+                    <button onclick="replayTypewriter()" class="text-sm text-deepBurgundy hover:text-royalGold underline flex items-center gap-1">
+                        <i class="fas fa-redo-alt"></i> إعادة قراءة الرسالة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الثالث: أسباب حبي لكِ (بطاقات تفاعلية قابلة للقلب) -->
+        <section id="reasonsSection" class="scroll-mt-12">
+            <div class="text-center mb-12">
+                <span class="text-royalGold font-semibold text-sm">بعضٌ من أفضالكِ التي لا تُحصى</span>
+                <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-deepBurgundy mt-1">لماذا أحبكِ يا أمي؟</h2>
+                <p class="text-darkText/70 mt-2 text-sm sm:text-base">اضغطي على كل بطاقة لتكتشفي ما في قلبي</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-royalGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="reasonsGrid">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- القسم الرابع: برطمان الدعوات وباقة الورد التفاعلية -->
+        <section id="duaAndBouquetSection" class="scroll-mt-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- برطمان الدعوات (Wishes & Dua Jar) -->
+                <div class="bg-gradient-to-br from-deepBurgundy to-[#4A1C28] text-white rounded-3xl p-8 shadow-xl border border-royalGold/40 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-royalGold/10 rounded-full blur-2xl"></div>
+                    
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-royalGold/20 flex items-center justify-center text-royalGold text-2xl">
+                                <i class="fas fa-hands-praying"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-amiri text-3xl font-bold text-royalGold">برطمان الدعوات</h3>
+                                <p class="text-xs text-warmBeige/80">دعوات صادقة لكِ في كل وقت وحين</p>
+                            </div>
+                        </div>
+
+                        <div id="duaDisplayBox" class="my-6 bg-white/10 backdrop-blur-md rounded-2xl p-6 min-h-[140px] flex items-center justify-center text-center border border-white/15 transition-all duration-300">
+                            <p id="duaText" class="font-amiri text-2xl leading-relaxed text-cream">
+                                "اللهم احفظ أمي بعينك التي لا تنام، وارزقها الصحة والعافية وطول العمر في طاعتك."
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="drawNewDua()" class="w-full py-3.5 px-6 rounded-2xl gold-shimmer text-darkText font-bold text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-sparkles"></i>
+                        <span>اسحبي دعوة جديدة من البرطمان</span>
+                    </button>
+                </div>
+
+                <!-- باقة الورد ومقياس الحب والعناق -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl border-2 border-roseGold/30 flex flex-col justify-between text-center relative overflow-hidden">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-roseGold/20 text-deepBurgundy text-xs font-bold mb-3">جرعة حنان فورية</span>
+                        <h3 class="font-amiri text-3xl font-bold text-deepBurgundy mb-2">باقة ورد وقُبلة على جبينكِ</h3>
+                        <p class="text-darkText/70 text-sm mb-6">كل ضغطة تُرسل لكِ باقة من الورد والقلوب والدعوات</p>
+
+                        <!-- عداد القبلات والورود -->
+                        <div class="bg-warmBeige rounded-2xl p-5 mb-6 inline-block w-full border border-roseGold/20">
+                            <div class="text-4xl font-extrabold text-deepBurgundy mb-1" id="loveCounter">0</div>
+                            <div class="text-sm text-darkText/70 font-semibold">باقة ورد وقُبلة أُرسلت إليكِ حتى الآن 💐</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="sendRosesAndLove()" class="w-full py-4 px-6 rounded-2xl bg-deepBurgundy text-white font-bold text-lg shadow-lg hover:bg-[#562130] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer">
+                            <i class="fas fa-heart text-rose-400 animate-heartbeat text-xl"></i>
+                            <span>أرسلي باقة ورد وحب الآن</span>
+                            <span class="text-xl">🌹</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- القسم الخامس: شريط الذكريات (قابل للتخصيص والإضافة) -->
+        <section id="memoriesSection" class="scroll-mt-12">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+                <div class="text-center sm:text-right">
+                    <span class="text-royalGold font-semibold text-sm">محطات لا تُنسى في حياتي معكِ</span>
+                    <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-deepBurgundy mt-1">شريط الذكريات الجميلة</h2>
+                </div>
+                <button onclick="toggleMemoryModal(true)" class="px-5 py-3 rounded-2xl bg-softEmerald text-white font-semibold text-sm shadow-md hover:bg-opacity-90 transition-all flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>أضف ذكرى جديدة</span>
+                </button>
+            </div>
+
+            <!-- قائمة الذكريات -->
+            <div id="memoriesTimeline" class="relative border-r-4 border-royalGold/40 pr-6 sm:pr-8 space-y-8 mr-2 sm:mr-4">
+                <!-- يتم تعبئتها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- القسم السادس: كوبونات الدلال والسعادة (قابلة للاستخدام) -->
+        <section id="couponsSection" class="scroll-mt-12">
+            <div class="text-center mb-12">
+                <span class="text-royalGold font-semibold text-sm">تستحقين كل الدلال والراحة</span>
+                <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-deepBurgundy mt-1">كوبونات الدلال والسعادة</h2>
+                <p class="text-darkText/70 mt-2 text-sm sm:text-base">اختاري أي كوبون واضغطي على "استخدام الكوبون" وسأنفذه لكِ بكل سرور!</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-royalGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="couponsGrid">
+                <!-- يتم توليد الكوبونات بواسطة JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-deepBurgundy text-warmBeige py-12 px-4 text-center mt-20 border-t-4 border-royalGold">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <i class="fas fa-crown text-royalGold text-3xl animate-float"></i>
+            <h3 class="font-amiri text-3xl font-bold text-white">دمتِ لي حياةً وسنداً يا ست الحبايب</h3>
+            <p class="text-sm text-warmBeige/80">صُنع بكل حب وامتنان ليكون تذكاراً صغيراً لجميلكِ الكبير</p>
+            <div class="pt-4 text-xs text-royalGold/80">
+                كل عام وأنتِ بخير وصحة وعافية ❤️
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة لإضافة ذكرى جديدة (Modal) -->
+    <div id="memoryModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-royalGold transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-amiri text-2xl font-bold text-deepBurgundy">إضافة ذكرى جميلة مع أمي</h3>
+                <button onclick="toggleMemoryModal(false)" class="text-gray-400 hover:text-deepBurgundy text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="addMemoryForm" onsubmit="saveNewMemory(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-darkText mb-1">عنوان الذكرى أو المرحلة</label>
+                    <input type="text" id="memTitle" required placeholder="مثال: رحلتنا العائلية، يوم تخرجي..." class="w-full px-4 py-2.5 rounded-xl border border-roseGold/40 focus:outline-none focus:border-deepBurgundy bg-cream">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-darkText mb-1">التاريخ أو السنة (اختياري)</label>
+                    <input type="text" id="memDate" placeholder="مثال: شتاء 2024، أيام الطفولة" class="w-full px-4 py-2.5 rounded-xl border border-roseGold/40 focus:outline-none focus:border-deepBurgundy bg-cream">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-darkText mb-1">تفاصيل الموقف الجميل</label>
+                    <textarea id="memDesc" rows="3" required placeholder="اكتب هنا مشاعرك عن هذا الموقف..." class="w-full px-4 py-2.5 rounded-xl border border-roseGold/40 focus:outline-none focus:border-deepBurgundy bg-cream"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-deepBurgundy text-white font-bold hover:bg-opacity-90 transition">حفظ الذكرى</button>
+                    <button type="button" onclick="toggleMemoryModal(false)" class="px-5 py-3 rounded-xl bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- صندوق رسائل الإشعارات المخصص (بديل alert) -->
+    <div id="customToast" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 hidden bg-white border-2 border-royalGold text-darkText px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm w-11/12 transition-all duration-300">
+        <div class="w-10 h-10 rounded-full bg-royalGold/20 text-deepBurgundy flex items-center justify-center shrink-0 text-xl">
+            <i id="toastIcon" class="fas fa-check-circle"></i>
+        </div>
+        <div>
+            <h4 id="toastTitle" class="font-bold text-sm text-deepBurgundy">تم بنجاح!</h4>
+            <p id="toastMessage" class="text-xs text-darkText/80 mt-0.5">رسالة الإشعار</p>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. البيانات الأساسية للهدية (قابلة للتعديل بسهولة)
+           ========================================================================== */
+        const letterContent = `أمي الحبيبة، ونور عيني، وبركة أيامي...\n\nأكتب لكِ هذه الكلمات وقلبي يفيض بالحب والامتنان لكل لحظة أفنيتِ فيها عمركِ من أجلي. أنتِ الأمان الذي ألجأ إليه حين تضيق بي الدنيا، والدعوة الصادقة التي تفتح لي أبواب الرزق والتوفيق في كل خطوة أخطوها.\n\nمهما كبرتُ ومهما حاولتُ أن أردّ لكِ جزءاً يسيراً من فضلكِ، سأظل دائماً طفلَكِ الذي يستمد قوته من ابتسامتكِ ورضاكِ. أسأل الله العظيم أن يمتعكِ بالصحة والعافية، وأن يطيل في عمركِ، ولا يحرمني من وجودكِ وحنانكِ أبداً.\n\nأحبكِ فوق ما تصف الكلمات.. يا جنتي على الأرض.`;
+
+        const reasonsData = [
+            {
+                icon: "fa-hands-holding-heart",
+                title: "تضحياتكِ التي لا تنتهي",
+                desc: "لأنكِ طالما آثرتِ راحتي وسعادتي على راحتكِ الشخصية، وسهرتِ لأنام مطمئناً."
+            },
+            {
+                icon: "fa-praying-hands",
+                title: "دعواتكِ في جوف الليل",
+                desc: "أعلم يقيناً أن كل توفيق ونجاح أعيشه اليوم هو ثمرة دعواتكِ الصادقة لي في صلاتكِ."
+            },
+            {
+                icon: "fa-sun",
+                title: "ابتسامتكِ التي تضيء يومي",
+                desc: "مجرد رؤية وجهكِ المشرق وابتسامتكِ الدافئة كفيلة بأن تزيل كل هموم الدنيا من قلبي."
+            },
+            {
+                icon: "fa-shield-heart",
+                title: "حضنكِ الأمان الحقيقي",
+                desc: "في حضنكِ وكلماتكِ أجد الطمأنينة والسكينة التي لا يمكن أن أجدها في أي مكان آخر."
+            },
+            {
+                icon: "fa-lightbulb",
+                title: "حكمتكِ ونصائحكِ الذهبية",
+                desc: "نظرتكِ للأمور ونصائحكِ الحكيمة كانت دائماً البوصلة التي ترشدني للطريق الصحيح."
+            },
+            {
+                icon: "fa-infinity",
+                title: "حبكِ غير المشروط",
+                desc: "لأنكِ تحبينني بكل عيوبي وتفاصيلي، وتمنحينني العطاء دون أن تنتظري أي مقابل."
+            }
+        ];
+
+        const duasList = [
+            "اللهم ألبس أمي ثوب الصحة والعافية عاجلاً غير آجل يا أرحم الراحمين.",
+            "اللهم ارزق أمي سعادة لا تزول، وراحة بالٍ تملأ قلبها، وبارك لنا في عمرها.",
+            "اللهم اجعل أمي من سيدات أهل الجنة، واجمعنا بها في الفردوس الأعلى بغير حساب.",
+            "اللهم أبعد عن أمي كل همٍّ وغمٍّ وتعب، واجعل الابتسامة لا تفارق وجهها أبداً.",
+            "اللهم ارضَ عن أمي رضا لا سخط بعده، وحقق لها كل ما تتمناه في الدنيا والآخرة.",
+            "اللهم اجزِ أمي عني خير الجزاء، واغفر لها وارحمها كما ربتني صغيراً."
+        ];
+
+        const defaultMemories = [
+            {
+                id: 1,
+                title: "خطواتي الأولى وطفولتي",
+                date: "أجمل البدايات",
+                desc: "أتذكر كيف كنتِ تمسكين بيدي في كل خطوة، وتحتفلين بأبسط إنجازاتي وكأنني ملكت العالم."
+            },
+            {
+                id: 2,
+                title: "ليالي الدراسة والامتحانات",
+                date: "سر النجاح",
+                desc: "لن أنسى أبداً كوب الشاي الدافئ ودعواتكِ المستمرة وأنتِ تتابعين دراستي بكل حب واهتمام."
+            },
+            {
+                id: 3,
+                title: "أحاديثنا الصباحية مع القهوة",
+                date: "لحظاتي المفضلة",
+                desc: "أجمل أوقات يومي هي تلك الجلسة الهادئة معكِ ونحن نتبادل الحديث والضحكات من القلب."
+            }
+        ];
+
+        const couponsData = [
+            {
+                id: "coup_1",
+                title: "عشاء فاخر على حسابي",
+                desc: "اختاري المطعم الذي تحبينه أو الوجبة المفضلة لديكِ، والدعوة كاملة على حسابي!",
+                icon: "fa-utensils",
+                color: "from-deepBurgundy to-[#8A3B50]"
+            },
+            {
+                id: "coup_2",
+                title: "يوم راحة ملكي 100%",
+                desc: "إجازة كاملة من المطبخ وأعمال المنزل اليوم، سأتولى أنا كل شيء لترتاحي تماماً.",
+                icon: "fa-crown",
+                color: "from-royalGold to-[#A67C1E]"
+            },
+            {
+                id: "coup_3",
+                title: "مشوار وقهوة على ذوقكِ",
+                desc: "جولة بالسيارة في المكان الذي تختارينه مع قهوتكِ المفضلة وحلوى لذيذة.",
+                icon: "fa-mug-hot",
+                color: "from-softEmerald to-[#1E3F35]"
+            },
+            {
+                id: "coup_4",
+                title: "طلب مُجاب فوراً",
+                desc: "كوبون ذهبي يتيح لكِ طلب أي شيء ترغبين به الآن وسيتم تنفيذه بكل حب وسرور.",
+                icon: "fa-wand-magic-sparkles",
+                color: "from-[#9E2A2B] to-[#6B2D3E]"
+            }
+        ];
+
+        /* ==========================================================================
+           2. تهيئة الصفحة عند التحميل
+           ========================================================================== */
+        window.onload = function() {
+            initHeroCanvas();
+            initCelebrationCanvas();
+            renderReasons();
+            renderMemories();
+            renderCoupons();
+            loadSavedLoveCounter();
+        };
+
+        // دالة إظهار الإشعارات الأنيقة
+        function showToast(title, message, iconClass = "fa-heart") {
+            const toast = document.getElementById('customToast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = `fas ${iconClass}`;
+            
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-bounce');
+            
+            setTimeout(() => {
+                toast.classList.remove('animate-bounce');
+            }, 1000);
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // زر فتح الهدية في شاشة البداية
+        function openGift() {
+            triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 60);
+            tryStartMusicAutomatically();
+            document.getElementById('letterSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ==========================================================================
+           3. الرسالة التفاعلية والختم الشمعي (Typewriter Effect)
+           ========================================================================== */
+        let isTyping = false;
+        let typeTimeout;
+
+        function breakWaxSeal() {
+            const envelope = document.getElementById('envelopeContainer');
+            const opened = document.getElementById('openedLetter');
+            
+            // تأثير احتفالي عند كسر الختم
+            const rect = envelope.getBoundingClientRect();
+            triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+
+            envelope.style.opacity = '0';
+            envelope.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                opened.classList.remove('hidden');
+                startTypewriter();
+            }, 400);
+        }
+
+        function startTypewriter() {
+            const container = document.getElementById('typewriterText');
+            container.innerHTML = '';
+            clearTimeout(typeTimeout);
+            isTyping = true;
+            
+            let i = 0;
+            const speed = 35; // سرعة الكتابة بالمللي ثانية
+
+            function typeChar() {
+                if (i < letterContent.length) {
+                    const char = letterContent.charAt(i);
+                    if (char === '\n') {
+                        container.innerHTML += '<br>';
+                    } else {
+                        container.innerHTML += char;
+                    }
+                    i++;
+                    typeTimeout = setTimeout(typeChar, speed);
+                } else {
+                    isTyping = false;
+                }
+            }
+            typeChar();
+        }
+
+        function replayTypewriter() {
+            startTypewriter();
+        }
+
+        /* ==========================================================================
+           4. بطاقات "أسباب حبي لكِ" (Flip Cards)
+           ========================================================================== */
+        function renderReasons() {
+            const grid = document.getElementById('reasonsGrid');
+            grid.innerHTML = reasonsData.map((item, idx) => `
+                <div class="flip-card cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <!-- الوجه الأمامي -->
+                        <div class="flip-card-front bg-white border-2 border-roseGold/30 group-hover:border-royalGold transition-colors">
+                            <div class="w-16 h-16 rounded-full bg-warmBeige flex items-center justify-center text-deepBurgundy text-2xl mb-4 shadow-inner group-hover:scale-110 transition-transform">
+                                <i class="fas ${item.icon}"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-deepBurgundy">${item.title}</h3>
+                            <span class="mt-3 text-xs text-royalGold font-semibold flex items-center gap-1">
+                                <i class="fas fa-hand-pointer"></i> اضغطي للقراءة
+                            </span>
+                        </div>
+                        <!-- الوجه الخلفي -->
+                        <div class="flip-card-back bg-gradient-to-br from-deepBurgundy to-[#4A1C28] text-white border-2 border-royalGold">
+                            <i class="fas fa-heart text-royalGold text-xl mb-3"></i>
+                            <p class="font-amiri text-xl leading-relaxed text-cream">
+                                "${item.desc}"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           5. برطمان الدعوات وعداد الورود والقبلات
+           ========================================================================== */
+        let currentDuaIndex = 0;
+
+        function drawNewDua() {
+            const box = document.getElementById('duaDisplayBox');
+            const textEl = document.getElementById('duaText');
+            
+            box.style.transform = 'scale(0.95)';
+            box.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                let nextIndex;
+                do {
+                    nextIndex = Math.floor(Math.random() * duasList.length);
+                } while (nextIndex === currentDuaIndex && duasList.length > 1);
+                
+                currentDuaIndex = nextIndex;
+                textEl.textContent = `"${duasList[currentDuaIndex]}"`;
+                
+                box.style.transform = 'scale(1)';
+                box.style.opacity = '1';
+                
+                const rect = box.getBoundingClientRect();
+                triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+            }, 250);
+        }
+
+        let loveCount = 0;
+        function loadSavedLoveCounter() {
+            const saved = localStorage.getItem('mom_love_counter');
+            if (saved) {
+                loveCount = parseInt(saved, 10);
+                document.getElementById('loveCounter').textContent = loveCount;
+            }
+        }
+
+        function sendRosesAndLove() {
+            loveCount++;
+            localStorage.setItem('mom_love_counter', loveCount);
+            const counterEl = document.getElementById('loveCounter');
+            counterEl.textContent = loveCount;
+            
+            // تكبير سريع للرقم
+            counterEl.style.transform = 'scale(1.3)';
+            setTimeout(() => counterEl.style.transform = 'scale(1)', 200);
+
+            // إطلاق ورود وقلوب من أماكن متعددة
+            triggerCelebrationBurst(window.innerWidth * 0.3, window.innerHeight * 0.6, 25);
+            triggerCelebrationBurst(window.innerWidth * 0.7, window.innerHeight * 0.6, 25);
+            
+            if (loveCount % 5 === 0) {
+                showToast("حفظكِ الله يا أمي 💐", `وصلت إليكِ ${loveCount} باقة ورد ودعوة من القلب!`, "fa-heart");
+            }
+        }
+
+        /* ==========================================================================
+           6. شريط الذكريات القابل للتخصيص (LocalStorage)
+           ========================================================================== */
+        function getMemories() {
+            const stored = localStorage.getItem('mom_custom_memories');
+            return stored ? JSON.parse(stored) : defaultMemories;
+        }
+
+        function renderMemories() {
+            const memories = getMemories();
+            const container = document.getElementById('memoriesTimeline');
+            
+            container.innerHTML = memories.map(mem => `
+                <div class="relative bg-white rounded-2xl p-6 shadow-md border border-roseGold/30 hover:shadow-lg transition-shadow">
+                    <!-- نقطة على الخط الزمني -->
+                    <div class="absolute -right-[35px] sm:-right-[43px] top-6 w-5 h-5 rounded-full bg-royalGold border-4 border-cream shadow"></div>
+                    
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <h3 class="font-amiri text-2xl font-bold text-deepBurgundy">${mem.title}</h3>
+                        ${mem.date ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-warmBeige text-deepBurgundy">${mem.date}</span>` : ''}
+                    </div>
+                    <p class="text-darkText/80 leading-relaxed text-sm sm:text-base">${mem.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleMemoryModal(show) {
+            const modal = document.getElementById('memoryModal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveNewMemory(e) {
+            e.preventDefault();
+            const title = document.getElementById('memTitle').value.trim();
+            const date = document.getElementById('memDate').value.trim();
+            const desc = document.getElementById('memDesc').value.trim();
+            
+            if (!title || !desc) return;
+
+            const memories = getMemories();
+            memories.unshift({
+                id: Date.now(),
+                title,
+                date: date || "ذكرى غالية",
+                desc
+            });
+
+            localStorage.setItem('mom_custom_memories', JSON.stringify(memories));
+            renderMemories();
+            toggleMemoryModal(false);
+            document.getElementById('addMemoryForm').reset();
+            
+            triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 30);
+            showToast("تمت إضافة الذكرى!", "حُفظت هذه الذكرى الجميلة في شريط الذكريات.", "fa-bookmark");
+        }
+
+        /* ==========================================================================
+           7. كوبونات الدلال والسعادة (Redeemable Coupons)
+           ========================================================================== */
+        function getRedeemedCoupons() {
+            const stored = localStorage.getItem('mom_redeemed_coupons');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function renderCoupons() {
+            const redeemed = getRedeemedCoupons();
+            const grid = document.getElementById('couponsGrid');
+            
+            grid.innerHTML = couponsData.map(coup => {
+                const isUsed = redeemed.includes(coup.id);
+                return `
+                <div class="relative rounded-3xl p-1 bg-gradient-to-r ${coup.color} shadow-lg transition-transform hover:-translate-y-1">
+                    <div class="bg-white rounded-[22px] p-6 h-full flex flex-col justify-between relative overflow-hidden">
+                        <!-- دوائر قص الكوبون الجانبية -->
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-cream border-r border-roseGold/30"></div>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-cream border-l border-roseGold/30"></div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-warmBeige text-deepBurgundy flex items-center justify-center text-xl">
+                                    <i class="fas ${coup.icon}"></i>
+                                </div>
+                                <span class="text-xs font-bold tracking-wider px-3 py-1 rounded-full ${isUsed ? 'bg-green-100 text-green-800' : 'bg-royalGold/20 text-deepBurgundy'}">
+                                    ${isUsed ? 'تم الطلب بنجاح ✓' : 'كوبون ساري المفعول'}
+                                </span>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-deepBurgundy mb-2">${coup.title}</h3>
+                            <p class="text-sm text-darkText/75 leading-relaxed mb-6">${coup.desc}</p>
+                        </div>
+
+                        <button onclick="redeemCoupon('${coup.id}', '${coup.title}')" 
+                            class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                                isUsed 
+                                ? 'bg-softEmerald text-white hover:bg-opacity-90' 
+                                : 'bg-deepBurgundy text-white hover:bg-opacity-90 shadow-md'
+                            }">
+                            <i class="fas ${isUsed ? 'fa-check-double' : 'fa-ticket-alt'}"></i>
+                            <span>${isUsed ? 'تم تفعيل الكوبون (اضغطي للتذكير)' : 'استخدام الكوبون الآن'}</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function redeemCoupon(id, title) {
+            const redeemed = getRedeemedCoupons();
+            if (!redeemed.includes(id)) {
+                redeemed.push(id);
+                localStorage.setItem('mom_redeemed_coupons', JSON.stringify(redeemed));
+                renderCoupons();
+            }
+            
+            triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 50);
+            showToast("أمركِ مطاع يا ست الكل! 👑", `تم تفعيل كوبون: "${title}" وجاري التنفيذ فوراً!`, "fa-gift");
+        }
+
+        /* ==========================================================================
+           8. خلفيات الكانفاس المتحركة (القلب الذهبي المتوهج + احتفالات الورود)
+           ========================================================================== */
+        function initHeroCanvas() {
+            const canvas = document.getElementById('heroCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // إنشاء جزيئات ذهبية متلألئة
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.5 + 0.5,
+                    speedY: Math.random() * 0.6 + 0.2,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.8 + 0.2
+                });
+            }
+
+            let pulse = 0;
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                pulse += 0.03;
+
+                // رسم قلب ذهبي متوهج في الخلفية
+                const centerX = width / 2;
+                const centerY = height * 0.42;
+                const scale = (Math.min(width, height) * 0.013) + Math.sin(pulse) * 0.6;
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.beginPath();
+                for (let t = 0; t <= Math.PI * 2; t += 0.05) {
+                    const x = 16 * Math.pow(Math.sin(t), 3);
+                    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    if (t === 0) ctx.moveTo(x * scale, y * scale);
+                    else ctx.lineTo(x * scale, y * scale);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(197, 155, 39, 0.25)';
+                ctx.lineWidth = 3;
+                ctx.shadowColor = '#C59B27';
+                ctx.shadowBlur = 25;
+                ctx.stroke();
+                ctx.restore();
+
+                // رسم الجزيئات الذهبية
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+                    if (p.y < 0) {
+                        p.y = height;
+                        p.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // نظام الاحتفالات (قلوب، ورود، وقصاصات ذهبية)
+        let celebParticles = [];
+        let celebCanvas, celebCtx;
+
+        function initCelebrationCanvas() {
+            celebCanvas = document.getElementById('celebrationCanvas');
+            celebCtx = celebCanvas.getContext('2d');
+            
+            function resize() {
+                celebCanvas.width = window.innerWidth;
+                celebCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const emojis = ['❤️', '🌹', '✨', '🌸', '💐', '💛'];
+
+            function loop() {
+                celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+                
+                for (let i = celebParticles.length - 1; i >= 0; i--) {
+                    const p = celebParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.15; // جاذبية خفيفة
+                    p.alpha -= 0.012;
+                    p.rotation += p.vRot;
+
+                    if (p.alpha <= 0) {
+                        celebParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    celebCtx.save();
+                    celebCtx.globalAlpha = p.alpha;
+                    celebCtx.translate(p.x, p.y);
+                    celebCtx.rotate(p.rotation);
+                    celebCtx.font = `${p.size}px Arial`;
+                    celebCtx.textAlign = 'center';
+                    celebCtx.textBaseline = 'middle';
+                    celebCtx.fillText(p.emoji, 0, 0);
+                    celebCtx.restore();
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function triggerCelebrationBurst(x, y, count = 30) {
+            const emojis = ['❤️', '🌹', '✨', '🌸', '💐', '💛'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 3;
+                celebParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: Math.random() * 16 + 14,
+                    emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                    alpha: 1,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.1
+                });
+            }
+        }
+
+        /* ==========================================================================
+           9. معزوفة بيانو/صندوق موسيقى هادئة مدمجة (Web Audio API - تعمل بدون إنترنت)
+           ========================================================================== */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyInterval = null;
+
+        // نغمات هادئة ودافئة (سلم دو الكبير / لا الصغير العاطفي)
+        const melodyNotes = [
+            261.63, 329.63, 392.00, 493.88, // Cmaj7
+            440.00, 392.00, 329.63, 293.66, // Am7 -> D
+            349.23, 440.00, 523.25, 493.88, // Fmaj7
+            392.00, 329.63, 293.66, 261.63  // G -> C
+        ];
+        let noteStep = 0;
+
+        function playSoftNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine'; // صوت ناعم يشبه صندوق الموسيقى
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.9);
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (!isPlayingMusic) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                isPlayingMusic = true;
+                icon.className = "fas fa-pause text-royalGold";
+                text.textContent = "إيقاف اللحن";
+                
+                playSoftNote(melodyNotes[noteStep]);
+                noteStep = (noteStep + 1) % melodyNotes.length;
+
+                melodyInterval = setInterval(() => {
+                    playSoftNote(melodyNotes[noteStep]);
+                    noteStep = (noteStep + 1) % melodyNotes.length;
+                }, 900);
+            } else {
+                isPlayingMusic = false;
+                clearInterval(melodyInterval);
+                icon.className = "fas fa-music text-royalGold";
+                text.textContent = "تشغيل لحن هادئ";
+            }
+        }
+
+        function tryStartMusicAutomatically() {
+            if (!isPlayingMusic) {
+                toggleMusic();
+            }
+        }
+    </script>
+</body>
+</html>
